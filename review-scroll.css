@@ -1,0 +1,48 @@
+/* Keep the full height of the reviews, including when the text wraps. */
+div.review-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  min-width: 0;
+}
+.review-track > * {
+  min-width: 0;
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  overflow-wrap: anywhere;
+}
+.review-track.review-pair > * { flex-basis: calc(50% - 12px); }
+.review-track > [inert] { visibility: hidden; }
+.review-track a:focus-visible { outline: 2px solid currentColor; outline-offset: 0; }
+.review-track + .voice-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(10px, 2vw, 20px);
+  line-height: 1.35;
+  font-family: inherit;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0 14px;
+}
+.review-track + .voice-actions button {
+  padding: 0;
+  border: 0;
+  min-height: 44px;
+  min-width: 44px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.review-track + .voice-actions button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.review-track + .voice-actions span { white-space: nowrap; }
+
+.client-voices .review-track { max-width: 54rem; }
+.client-voices .review-track blockquote { max-width: 40ch; }
